@@ -1,0 +1,62 @@
+---
+// Card flip (technique from https://davidwalsh.name/css-flip).
+// Page load: starts on the scott-dinksky art, then flips to the photo.
+// Hover/focus: flips back to the art.
+// scott-dinksky.webp is pre-cropped and circle-masked to match scott-2017-01.webp (619x565).
+---
+
+<div class="flip-container mb-2 w-2/3 md:w-full" tabindex="0">
+	<div class="flipper">
+		<img class="front block w-full" alt="Handsome image of Scott" src="../i/scott-2017-01.webp" width="619" height="565" />
+		<img class="back w-full h-full" alt="" aria-hidden="true" src="../i/scott-dinksky.webp" width="619" height="565" />
+	</div>
+</div>
+
+<style>
+	.flip-container {
+		perspective: 1000px;
+	}
+
+	.flipper {
+		position: relative;
+		transform-style: preserve-3d;
+		transition: transform 0.6s ease-in-out;
+		animation: flip-intro 1.8s ease-in-out;
+	}
+
+	.flip-container:hover .flipper,
+	.flip-container:focus-visible .flipper {
+		transform: rotateY(180deg);
+	}
+
+	.front,
+	.back {
+		backface-visibility: hidden;
+		-webkit-backface-visibility: hidden;
+	}
+
+	.front {
+		position: relative;
+		z-index: 2;
+		transform: rotateY(0deg);
+	}
+
+	.back {
+		position: absolute;
+		inset: 0;
+		transform: rotateY(180deg);
+	}
+
+	/* Hold on the art, then flip to the photo */
+	@keyframes flip-intro {
+		0%, 60% { transform: rotateY(180deg); }
+		100% { transform: rotateY(0deg); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flipper {
+			animation: none;
+			transition: none;
+		}
+	}
+</style>
